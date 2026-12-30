@@ -1,4 +1,4 @@
-# Game Programming 作品集
+# Game Programming with Three.js
 
 [![Deploy GitHub Pages](https://github.com/YuYeh/GameProgramming/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/YuYeh/GameProgramming/actions/workflows/deploy-pages.yml)
 
