@@ -1,68 +1,389 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
-<meta http-equiv="Content-Type" name="viewport" content="text/html, charset=utf-8, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0">
-<title>2018 Game Programming</title>
-<style>
-body {
-	font-family: Helvetica, Arial, 'Heiti TC', 'Microsoft JhengHei', sans-serif;
-}
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Game Programming with Three.js</title>
+	<style>
+		:root {
+			--bg-color: #f4f6f8;
+			--card-bg: #ffffff;
+			--card-border: #dde3ea;
+			--card-hover-border: #1e3a5f;
+			--card-hover-shadow: 0 10px 24px -12px rgba(30, 58, 95, 0.16);
+			--primary-color: #1e3a5f;
+			--text-main: #0f172a;
+			--text-sub: #475569;
+			--muted: #64748b;
+			--tag-bg: #eef2f6;
+			--tag-border: #d8e0ea;
+			--tag-text: #334155;
+			--media-bg: #e2e8f0;
+			--accent-bar: #1e3a5f;
+		}
 
-#info {
-	width: 100%;
-	padding: 10px;
-	text-align: center;
-}
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
 
-#hw {
-	padding: 10px;
-	text-align: center;
-}
-</style>
+		body {
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+			background-color: var(--bg-color);
+			color: var(--text-main);
+			line-height: 1.6;
+			padding: 3rem 1.25rem 4rem;
+			min-height: 100vh;
+		}
+
+		header {
+			max-width: 1200px;
+			margin: 0 auto 2.5rem;
+			padding-bottom: 1.5rem;
+			border-bottom: 1px solid var(--card-border);
+		}
+
+		header::before {
+			content: "";
+			display: block;
+			width: 44px;
+			height: 3px;
+			border-radius: 999px;
+			background: var(--accent-bar);
+			margin-bottom: 1rem;
+		}
+
+		header h1 {
+			font-size: clamp(1.9rem, 3.5vw, 2.35rem);
+			font-weight: 700;
+			letter-spacing: -0.02em;
+			margin-bottom: 0.5rem;
+		}
+
+		.subtitle {
+			color: var(--text-sub);
+			font-size: 0.98rem;
+			max-width: 680px;
+			margin-bottom: 1.1rem;
+		}
+
+		.author-links {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 0.65rem;
+			color: var(--text-sub);
+			font-size: 0.9rem;
+		}
+
+		.author-links a {
+			color: var(--primary-color);
+			text-decoration: none;
+			padding: 0.24rem 0.72rem;
+			border-radius: 9999px;
+			background: var(--card-bg);
+			border: 1px solid var(--card-border);
+			transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+		}
+
+		.author-links a:hover {
+			border-color: var(--primary-color);
+			transform: translateY(-1px);
+		}
+
+		main {
+			max-width: 1200px;
+			margin: 0 auto;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+			gap: 1.5rem;
+		}
+
+		.card {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			background-color: var(--card-bg);
+			border: 1px solid var(--card-border);
+			border-radius: 0.4rem;
+			overflow: hidden;
+			cursor: pointer;
+			transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+		}
+
+		.card:hover {
+			transform: translateY(-3px);
+			box-shadow: var(--card-hover-shadow);
+			border-color: var(--card-hover-border);
+		}
+
+		.card:hover .card-title {
+			color: var(--primary-color);
+		}
+
+		.stretched-link::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
+
+		.media {
+			position: relative;
+			display: block;
+			width: 100%;
+			aspect-ratio: 10 / 9;
+			background-color: var(--media-bg);
+			overflow: hidden;
+			border-bottom: 1px solid var(--card-border);
+		}
+
+		.media img {
+			width: 100%;
+			height: 100%;
+			display: block;
+			object-fit: cover;
+			object-position: center 35%;
+			transition: transform 0.3s ease;
+		}
+
+		.card:hover .media img {
+			transform: scale(1.03);
+		}
+
+		.card-body {
+			display: flex;
+			flex-direction: column;
+			flex-grow: 1;
+			padding: 1.15rem;
+		}
+
+		.card-meta {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 0.35rem;
+		}
+
+		.card-index {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.78rem;
+			letter-spacing: 0.06em;
+			color: var(--muted);
+		}
+
+		.card-kind {
+			font-size: 0.7rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--muted);
+		}
+
+		.card-title {
+			font-size: 1.1rem;
+			font-weight: 600;
+			color: var(--text-main);
+			margin-bottom: 0.45rem;
+			transition: color 0.2s ease;
+		}
+
+		.card-title a {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.card-desc {
+			font-size: 0.89rem;
+			color: var(--text-sub);
+			flex-grow: 1;
+			margin-bottom: 0.9rem;
+		}
+
+		.tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.38rem;
+		}
+
+		.tag {
+			font-size: 0.72rem;
+			font-weight: 500;
+			color: var(--tag-text);
+			background: var(--tag-bg);
+			border: 1px solid var(--tag-border);
+			border-radius: 9999px;
+			padding: 0.14rem 0.56rem;
+		}
+	</style>
 </head>
-
 <body>
-<div id="info">
-Game Programming with Three.JS<br/>
-Fall 2018<br/>
-蔡育曄 (YuYeh)<br/>
-信箱聯絡請點選<a href="mailto:kevinyytsai12@gmail.com"><font color="lightblue">這裡</font></a><br/>
-</div>
+	<header>
+		<h1>Game Programming with Three.js</h1>
+		<p class="subtitle">以 Three.js 與 WebGL 實作的 3D 遊戲程式設計作品集，涵蓋路徑插值、車輛與多視角控制、彈性碰撞物理、骨架動畫、逆向運動學、MD2 角色控制與群體轉向行為。</p>
+		<div class="author-links">
+			<span>蔡育曄 (YuYeh)</span>
+			<a href="https://github.com/YuYeh/GameProgramming" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+			<a href="mailto:kevinyytsai12@gmail.com">Contact Email</a>
+		</div>
+	</header>
 
-<div id="hw">
-	<table border="1" style="margin-left: auto; margin-right: auto;">
-		<tr align="center">
-			<td width="33%"><img src="gifs/Thomas.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/Drive.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/GamePhysics.gif" width="400px" height="400px"/></td>
-		</tr>
-		<tr align="center">
-			<td><a href="Thomas.html">Thomas.html</a><br/>Three.js Primer</td>
-			<td><a href="Drive.html">Drive.html</a><br/>Drive, Viewport</td>
-			<td><a href="GamePhysics.html">GamePhysics.html</a><br/>Sound, BGM, and Collision with BGM</td>
-		</tr>
-		<tr align="center">
-			<td width="33%"><img src="gifs/KeyframeAnimation.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/3DOFArm.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/MD2.gif" width="400px" height="400px"/></td>
-		</tr>
-		<tr align="center">
-			<td><a href="KeyframeAnimation.html">KeyframeAnimation.html</a><br/>Two-link, Dat-GUI and Gyroscope</td>
-			<td><a href="3DOFArm.html">3DOFArm.html</a><br/> 3DOFArm(Inverse Kinematics)</td>
-			<td><a href="MD2.html">MD2.html</a><br/> MD2 </td>
-		</tr>
-		<tr align="center">
-			<td width="33%"><img src="gifs/Steer.gif" width="400px" height="400px"/></td>
-			<td width="33%"><img src="gifs/Steer_class.gif" width="400px" height="400px"/></td>
-		</tr>
-		<tr align="center">
-				<td><a href="Steer.html">Steer.html</a><br/>Steer</td>
-				<td><a href="SteerClass/SteerClass.html">SteerClass.html</a><br/>Steer, Class</td>
-		</tr>
-	</table>
-</div>
+	<main>
+		<section class="grid">
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Thomas.gif" alt="Three.js Primer preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">01</span>
+						<span class="card-kind">Path Motion</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Thomas.html">Three.js Primer</a></h2>
+					<p class="card-desc">載入 OBJ/MTL 火車模型並正規化尺寸，結合直線與圓弧軌道與 Lerp / SLERP 插值模擬平滑繞行。</p>
+					<div class="tags">
+						<span class="tag">OBJ / MTL</span>
+						<span class="tag">SLERP</span>
+						<span class="tag">ShadowMap</span>
+					</div>
+				</div>
+			</article>
 
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Drive.gif" alt="Drive, Viewport preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">02</span>
+						<span class="card-kind">Vehicle</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Drive.html">Drive, Viewport</a></h2>
+					<p class="card-desc">自建車輛與道路場景，實作 Billboard 看板樹、鍵盤加減速與轉向控制，以及全域與第三人稱視角切換。</p>
+					<div class="tags">
+						<span class="tag">Billboard</span>
+						<span class="tag">Dual Camera</span>
+						<span class="tag">Keyboard</span>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/GamePhysics.gif" alt="Game Physics preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">03</span>
+						<span class="card-kind">Physics</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="GamePhysics.html">Game Physics</a></h2>
+					<p class="card-desc">模擬圓盤與邊界、動態障礙物間的彈性碰撞與位置修正，搭配動態點光源、背景音樂與碰撞音效。</p>
+					<div class="tags">
+						<span class="tag">Elastic Collision</span>
+						<span class="tag">PointLight</span>
+						<span class="tag">Web Audio</span>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/KeyframeAnimation.gif" alt="Keyframe Animation preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">04</span>
+						<span class="card-kind">Animation</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="KeyframeAnimation.html">Keyframe Animation</a></h2>
+					<p class="card-desc">建立阿愣層級骨架與多組關鍵影格舞蹈動畫，整合 dat.GUI 關節即時調整與 Gyroscope 相機視角鎖定。</p>
+					<div class="tags">
+						<span class="tag">Keyframe</span>
+						<span class="tag">dat.GUI</span>
+						<span class="tag">Gyroscope</span>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/3DOFArm.gif" alt="3DOF Arm preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">05</span>
+						<span class="card-kind">Robotics IK</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="3DOFArm.html">3DOF Arm</a></h2>
+					<p class="card-desc">以 ExtrudeGeometry 打造三軸機械手臂，實作正向運動學與 CCD 逆向運動學演算法追蹤圓周目標。</p>
+					<div class="tags">
+						<span class="tag">CCD IK</span>
+						<span class="tag">ExtrudeGeometry</span>
+						<span class="tag">Kinematics</span>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/MD2.gif" alt="MD2 Character preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">06</span>
+						<span class="card-kind">Character</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="MD2.html">MD2 Character</a></h2>
+					<p class="card-desc">載入 MD2 角色變形動畫，支援鍵盤移動、跳躍、翻滾拾取物件、階梯平台高度判定與對應音效。</p>
+					<div class="tags">
+						<span class="tag">MD2 Morph</span>
+						<span class="tag">Platforming</span>
+						<span class="tag">Audio</span>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Steer.gif" alt="Steer preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">07</span>
+						<span class="card-kind">Steering AI</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="Steer.html">Steer</a></h2>
+					<p class="card-desc">實作 Seek、Arrival 與障礙物閃避等轉向行為演算法，自動收集場上所有目標並計時結算。</p>
+					<div class="tags">
+						<span class="tag">Seek &amp; Arrival</span>
+						<span class="tag">Obstacle Avoidance</span>
+					</div>
+				</div>
+			</article>
+
+			<article class="card">
+				<div class="media">
+					<img src="gifs/Steer_class.gif" alt="Steer, Class preview" loading="lazy">
+				</div>
+				<div class="card-body">
+					<div class="card-meta">
+						<span class="card-index">08</span>
+						<span class="card-kind">Multi-Agent</span>
+					</div>
+					<h2 class="card-title"><a class="stretched-link" href="SteerClass/SteerClass.html">Steer, Class</a></h2>
+					<p class="card-desc">以 ES Modules 封裝代理人與場景類別，讓雙代理人互相競爭搶奪目標、迴避障礙並即時記分。</p>
+					<div class="tags">
+						<span class="tag">ES Modules</span>
+						<span class="tag">Multi-Agent</span>
+						<span class="tag">Competition</span>
+					</div>
+				</div>
+			</article>
+		</section>
+	</main>
 </body>
-
 </html>
