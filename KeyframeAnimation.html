@@ -5,6 +5,24 @@
 <head>
 	<title>Keyframe Animation</title>
 	<style>		
+		.back-home {
+			position: fixed;
+			top: 12px;
+			left: 12px;
+			z-index: 9999;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: rgba(15, 23, 42, 0.78);
+			color: #f8fafc;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+			font-size: 13px;
+			text-decoration: none;
+			border: 1px solid rgba(255, 255, 255, 0.22);
+			backdrop-filter: blur(4px);
+		}
+		.back-home:hover {
+			background: rgba(30, 41, 59, 0.95);
+		}
 		#info {
 			position: absolute;
 			top: 0px;
@@ -22,6 +40,7 @@
 </head>
 
 <body> 
+	<a class="back-home" href="index.html">← Back</a>
 	<div id="info"><br>Two-link, Dat-GUI and Gyroscope<br>
 		<button id="play" style="width:20%">Play</button> 
 		<button id="gyro" style="width:20%">Using GYRO</button> 
