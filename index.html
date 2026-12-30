@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -223,7 +223,7 @@
 <body>
 	<header>
 		<h1>Game Programming with Three.js</h1>
-		<p class="subtitle">以 Three.js 與 WebGL 實作的 3D 遊戲程式設計作品集，涵蓋路徑插值、車輛與多視角控制、彈性碰撞物理、骨架動畫、逆向運動學、MD2 角色控制與群體轉向行為。</p>
+		<p class="subtitle">Interactive 3D graphics, physics, animation, and AI steering demos built with Three.js and WebGL.</p>
 		<div class="author-links">
 			<span>蔡育曄 (YuYeh)</span>
 			<a href="https://github.com/YuYeh/GameProgramming" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
@@ -243,7 +243,7 @@
 						<span class="card-kind">Path Motion</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="Thomas.html">Three.js Primer</a></h2>
-					<p class="card-desc">載入 OBJ/MTL 火車模型並正規化尺寸，結合直線與圓弧軌道與 Lerp / SLERP 插值模擬平滑繞行。</p>
+					<p class="card-desc">Normalized OBJ/MTL train following an oval rail track with smooth Lerp position and SLERP orientation interpolation.</p>
 					<div class="tags">
 						<span class="tag">OBJ / MTL</span>
 						<span class="tag">SLERP</span>
@@ -262,7 +262,7 @@
 						<span class="card-kind">Vehicle</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="Drive.html">Drive, Viewport</a></h2>
-					<p class="card-desc">自建車輛與道路場景，實作 Billboard 看板樹、鍵盤加減速與轉向控制，以及全域與第三人稱視角切換。</p>
+					<p class="card-desc">Custom-built car and roadway with billboard trees, keyboard driving controls, and instant global/third-person camera switching.</p>
 					<div class="tags">
 						<span class="tag">Billboard</span>
 						<span class="tag">Dual Camera</span>
@@ -281,7 +281,7 @@
 						<span class="card-kind">Physics</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="GamePhysics.html">Game Physics</a></h2>
-					<p class="card-desc">模擬圓盤與邊界、動態障礙物間的彈性碰撞與位置修正，搭配動態點光源、背景音樂與碰撞音效。</p>
+					<p class="card-desc">Elastic collisions between glowing disks, arena walls, and moving obstacles, synced with BGM and impact audio.</p>
 					<div class="tags">
 						<span class="tag">Elastic Collision</span>
 						<span class="tag">PointLight</span>
@@ -300,7 +300,7 @@
 						<span class="card-kind">Animation</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="KeyframeAnimation.html">Keyframe Animation</a></h2>
-					<p class="card-desc">建立阿愣層級骨架與多組關鍵影格舞蹈動畫，整合 dat.GUI 關節即時調整與 Gyroscope 相機視角鎖定。</p>
+					<p class="card-desc">Articulated Danboard figure performing a looped keyframe dance, with live dat.GUI joint controls and a Gyroscope camera.</p>
 					<div class="tags">
 						<span class="tag">Keyframe</span>
 						<span class="tag">dat.GUI</span>
@@ -319,7 +319,7 @@
 						<span class="card-kind">Robotics IK</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="3DOFArm.html">3DOF Arm</a></h2>
-					<p class="card-desc">以 ExtrudeGeometry 打造三軸機械手臂，實作正向運動學與 CCD 逆向運動學演算法追蹤圓周目標。</p>
+					<p class="card-desc">Three-joint robotic arm using forward kinematics and CCD inverse kinematics to continuously trace a circular path.</p>
 					<div class="tags">
 						<span class="tag">CCD IK</span>
 						<span class="tag">ExtrudeGeometry</span>
@@ -338,7 +338,7 @@
 						<span class="card-kind">Character</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="MD2.html">MD2 Character</a></h2>
-					<p class="card-desc">載入 MD2 角色變形動畫，支援鍵盤移動、跳躍、翻滾拾取物件、階梯平台高度判定與對應音效。</p>
+					<p class="card-desc">Controllable MD2 character featuring morph animations, stepped platforming, ring pickups, and jump/collect sound effects.</p>
 					<div class="tags">
 						<span class="tag">MD2 Morph</span>
 						<span class="tag">Platforming</span>
@@ -357,7 +357,7 @@
 						<span class="card-kind">Steering AI</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="Steer.html">Steer</a></h2>
-					<p class="card-desc">實作 Seek、Arrival 與障礙物閃避等轉向行為演算法，自動收集場上所有目標並計時結算。</p>
+					<p class="card-desc">Autonomous agent navigating around circular obstacles to gather all targets using seek, arrival, and avoidance steering.</p>
 					<div class="tags">
 						<span class="tag">Seek &amp; Arrival</span>
 						<span class="tag">Obstacle Avoidance</span>
@@ -375,7 +375,7 @@
 						<span class="card-kind">Multi-Agent</span>
 					</div>
 					<h2 class="card-title"><a class="stretched-link" href="SteerClass/SteerClass.html">Steer, Class</a></h2>
-					<p class="card-desc">以 ES Modules 封裝代理人與場景類別，讓雙代理人互相競爭搶奪目標、迴避障礙並即時記分。</p>
+					<p class="card-desc">Two modular steering agents competing head-to-head to collect targets and dodge obstacles with real-time score tracking.</p>
 					<div class="tags">
 						<span class="tag">ES Modules</span>
 						<span class="tag">Multi-Agent</span>
